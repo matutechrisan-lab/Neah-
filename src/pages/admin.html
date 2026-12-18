@@ -1,0 +1,144 @@
+<div class="wrap admin-wrap">
+  <h1>Site admin</h1>
+
+  <section id="login" class="panel login-box hidden" aria-label="Sign in">
+    <form id="login-form" class="editor">
+      <label>Email<input type='email' name='email' autocomplete='username' required></label>
+      <label>Password<input type='password' name='password' autocomplete='current-password' required></label>
+      <div><button class="btn" type="submit">Sign in</button></div>
+      <p class="form-status" id="login-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="app" class="hidden">
+    <div class="admin-bar">
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" id="tab-messages" aria-selected="false" data-tab="messages">Messages<span class="count hidden" id="msg-count" aria-label="unread"></span></button>
+        <button type="button" role="tab" id="tab-posts" aria-selected="true" data-tab="posts">Posts</button>
+        <button type="button" role="tab" id="tab-products" aria-selected="false" data-tab="products">Products</button>
+        <button type="button" role="tab" id="tab-company" aria-selected="false" data-tab="company">Contact and company</button>
+      </div>
+      <button class="btn small ghost" id="logout" type="button">Sign out</button>
+    </div>
+
+    <!-- Messages -->
+    <section id="view-messages" class="hidden" role="tabpanel" aria-labelledby="tab-messages">
+      <div id="messages-list-view">
+        <p class="hint">Messages from the contact form on your site. Open one, then reply from your own Gmail. Nothing is emailed to you automatically, so check here from time to time.</p>
+        <div class="panel"><ul class="admin-list" id="message-list"></ul><p class="empty hidden" id="no-messages">No messages yet.</p></div>
+        <p class="form-status" id="messages-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="message-detail-view" class="panel hidden">
+        <dl class="facts msg-meta" id="msg-meta"></dl>
+        <div class="msg-body" id="msg-body"></div>
+        <div class="actions" style="margin-top:1.4rem">
+          <a class="btn" id="reply-gmail" target="_blank" rel="noopener">Reply in Gmail</a>
+          <a class="btn ghost" id="reply-mailto">Reply with email app</a>
+          <button class="btn ghost" type="button" id="msg-replied">Mark as replied</button>
+          <button class="btn ghost" type="button" id="msg-unread">Mark as unread</button>
+          <button class="btn ghost" type="button" id="msg-back">Back to messages</button>
+          <button class="btn ghost" type="button" id="msg-delete">Delete</button>
+        </div>
+        <p class="hint">Gmail opens in your browser with their email address and a subject already filled in. The email app button is better on a phone.</p>
+        <p class="form-status" id="msg-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Posts -->
+    <section id="view-posts" role="tabpanel" aria-labelledby="tab-posts">
+      <div id="posts-list-view">
+        <div class="admin-bar"><button class="btn small" id="new-post" type="button">New post</button></div>
+        <div class="panel"><ul class="admin-list" id="post-list"></ul><p class="empty hidden" id="no-posts">No posts yet. Write your first one.</p></div>
+      </div>
+      <div id="posts-edit-view" class="panel hidden">
+        <form id="editor" class="editor">
+          <label>Title<input type="text" name="title" maxlength="200" required></label>
+          <label>Web address (slug)<input type="text" name="slug" maxlength="80"><span class="hint">Appears as /blog/your-slug. Made from the title if left alone.</span></label>
+          <label>Short summary for Google and social previews<input type="text" name="excerpt" maxlength="300"><span class="hint">One or two sentences. About 155 characters works best.</span></label>
+          <label>Article<textarea name="content" required></textarea><span class="hint">Markdown: ## Heading, **bold**, *italic*, [link](https://...), - list, &gt; quote. Add pictures with the button below.</span></label>
+          <div class="upload-row">
+            <button class="btn small ghost" type="button" id="add-image">Add image</button>
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden">
+            <span class="hint" id="image-hint">Uploads the picture and places it in the article where your cursor is. Change the text inside [ ] to describe the picture.</span>
+          </div>
+          <label class="check"><input type="checkbox" name="published"> Published (visible to everyone)</label>
+          <div class="actions">
+            <button class="btn" type="submit" id="save">Save</button>
+            <button class="btn ghost" type="button" id="preview-btn">Preview</button>
+            <button class="btn ghost" type="button" id="cancel">Back to posts</button>
+            <button class="btn ghost hidden" type="button" id="delete">Delete</button>
+            <a class="btn ghost hidden" id="view-live" target="_blank" rel="noopener">View live</a>
+          </div>
+          <p class="form-status" id="editor-status" role="status" aria-live="polite"></p>
+          <div class="preview prose hidden" id="preview"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="view-products" class="hidden" role="tabpanel" aria-labelledby="tab-products">
+      <div id="products-list-view">
+        <div class="admin-bar">
+          <button class="btn small" id="new-product" type="button">Add product</button>
+          <button class="btn small ghost hidden" id="reset-products" type="button">Reset to original list</button>
+        </div>
+        <p class="hint">A product with a Visit link shows a Visit button. A product without one shows "In development". Changes appear on the site within about a minute.</p>
+        <div class="panel"><ul class="admin-list" id="product-list"></ul></div>
+        <p class="form-status" id="products-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="product-edit-view" class="panel hidden">
+        <form id="product-form" class="editor">
+          <label>Name<input type="text" name="name" maxlength="60" required></label>
+          <label>Type of product<input type="text" name="category" maxlength="60"><span class="hint">A few words, for example "Rewards platform".</span></label>
+          <label>One-line description<input type="text" name="short" maxlength="200" required><span class="hint">Shown on the home page list.</span></label>
+          <label>Full description<textarea name="long" required style="min-height:12rem"></textarea><span class="hint">Shown on the Products page. Leave a blank line between paragraphs.</span></label>
+          <label>Key points<textarea name="points" style="min-height:7rem"></textarea><span class="hint">One per line, up to 8. Optional.</span></label>
+          <label>Visit link<input type="text" name="url" maxlength="300" placeholder="https://"><span class="hint">Leave empty while the product is still in development.</span></label>
+          <label>Web address on the Products page<input type="text" name="slug" maxlength="80"><span class="hint">Made from the name if left alone. Changing it changes the #link to this product.</span></label>
+          <div class="actions">
+            <button class="btn" type="submit" id="product-save">Save product</button>
+            <button class="btn ghost" type="button" id="product-cancel">Back to products</button>
+            <button class="btn ghost hidden" type="button" id="product-delete">Delete product</button>
+          </div>
+          <p class="form-status" id="product-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact and company -->
+    <section id="view-company" class="hidden" role="tabpanel" aria-labelledby="tab-company">
+      <div class="panel">
+        <form id="company-form" class="editor">
+          <fieldset><legend>Contact details</legend>
+            <label>Email shown on the site<input type="text" name="email" maxlength="200" required inputmode="email"></label>
+            <label>Phone number<input type="text" name="phone" maxlength="30" required inputmode="tel"><span class="hint">With country code, like +237 688 303 433.</span></label>
+            <label>WhatsApp number<input type="text" name="whatsapp" maxlength="30" inputmode="tel"><span class="hint">Leave empty to use the phone number above.</span></label>
+          </fieldset>
+          <fieldset><legend>Location</legend>
+            <label>City<input type="text" name="city" maxlength="80" required></label>
+            <label>Region<input type="text" name="region" maxlength="80"></label>
+            <label>Country<input type="text" name="country" maxlength="80" required></label>
+          </fieldset>
+          <fieldset><legend>Mission and founder</legend>
+            <label>Mission statement<textarea name="mission" required style="min-height:6rem"></textarea></label>
+            <label>Founder name<input type="text" name="founderName" maxlength="80" required></label>
+            <label>Founder title<input type="text" name="founderTitle" maxlength="60" required></label>
+            <label>Founder bio<textarea name="founderBio" required style="min-height:12rem"></textarea><span class="hint">Leave a blank line between paragraphs. The home page shows the first two.</span></label>
+          </fieldset>
+          <fieldset><legend>Social links</legend>
+            <label>YouTube<input type="text" name="youtube" maxlength="300" placeholder="https://"></label>
+            <label>TikTok<input type="text" name="tiktok" maxlength="300" placeholder="https://"></label>
+            <label>X<input type="text" name="x" maxlength="300" placeholder="https://"></label>
+            <span class="hint">Leave a link empty to hide it.</span>
+          </fieldset>
+          <p class="hint">Changing the email above only changes what visitors see. Contact form messages arrive in the Messages tab.</p>
+          <div class="actions">
+            <button class="btn" type="submit" id="company-save">Save changes</button>
+            <button class="btn ghost hidden" type="button" id="company-reset">Reset to original</button>
+          </div>
+          <p class="form-status" id="company-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
